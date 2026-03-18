@@ -1,0 +1,47 @@
+### Backend / Java / Maven
+backend/target/
+*.iml
+.classpath
+.project
+.settings/
+
+### Frontend / Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.eslintcache
+frontend/.turbo/
+frontend/.parcel-cache/
+
+# Log files
+*.log
+logs/
+
+### Environment & secrets
+.env
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+
+frontend/.env
+frontend/.env.local
+
+# Firebase service account (use example/template instead)
+config/firebase-service-account.json
+
+### OS / IDE / Editor
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+*.swp
+*.swo
+
+### Docker
+*.pid
+docker-data/
+

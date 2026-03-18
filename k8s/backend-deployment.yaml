@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: censo-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: censo-backend
+  template:
+    metadata:
+      labels:
+        app: censo-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/seu-usuario/censo-hospital-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: postgres
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: censo_hospital
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: censo-db
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: censo-db
+                  key: password
+            - name: FIREBASE_CREDENTIALS_FILE
+              value: /config/firebase-service-account.json
+          volumeMounts:
+            - name: firebase-credentials
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: firebase-credentials
+          secret:
+            secretName: firebase-service-account
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: censo-backend
+spec:
+  selector:
+    app: censo-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+

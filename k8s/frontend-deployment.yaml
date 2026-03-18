@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: censo-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: censo-frontend
+  template:
+    metadata:
+      labels:
+        app: censo-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/seu-usuario/censo-hospital-frontend:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: VITE_API_BASE_URL
+              value: http://censo-backend:8080/api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: censo-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: censo-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+
